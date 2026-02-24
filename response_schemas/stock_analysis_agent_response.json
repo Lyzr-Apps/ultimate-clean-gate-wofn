@@ -1,0 +1,54 @@
+{
+  "agent_name": "Stock Analysis Agent",
+  "agent_id": "699db5ff6a096c5237b8b0e1",
+  "description": "Researches real-time stock market data for the user's watchlist, analyzes price changes, percentage moves, premarket/aftermarket activity, and composes a structured morning briefing email sent via Gmail.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "analysis_date": "string",
+    "market_sentiment": "string",
+    "watchlist_analysis": [
+      {
+        "ticker": "string",
+        "company_name": "string",
+        "current_price": "string",
+        "price_change": "string",
+        "percent_change": "string",
+        "premarket_price": "string",
+        "premarket_change": "string",
+        "aftermarket_price": "string",
+        "aftermarket_change": "string",
+        "key_news": "string",
+        "analyst_insight": "string",
+        "direction": "string"
+      }
+    ],
+    "email_sent": "boolean",
+    "email_recipient": "string",
+    "summary": "string"
+  },
+  "example_response": {
+    "analysis_date": "Date of the analysis in YYYY-MM-DD format",
+    "market_sentiment": "Overall market sentiment summary",
+    "watchlist_analysis": [
+      {
+        "ticker": "Stock ticker symbol",
+        "company_name": "Company name",
+        "current_price": "Current stock price",
+        "price_change": "Absolute price change",
+        "percent_change": "Percentage change",
+        "premarket_price": "Premarket price",
+        "premarket_change": "Premarket change percentage",
+        "aftermarket_price": "Aftermarket price",
+        "aftermarket_change": "Aftermarket change percentage",
+        "key_news": "Key news or developments",
+        "analyst_insight": "Brief actionable insight",
+        "direction": "up, down, or neutral"
+      }
+    ],
+    "email_sent": false,
+    "email_recipient": "Email recipient address",
+    "summary": "Brief overall summary of the analysis"
+  }
+}

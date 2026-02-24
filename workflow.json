@@ -1,0 +1,81 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Scheduled/Manual Trigger",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "stock_analysis_agent",
+        "type": "Agent",
+        "label": "Stock Analysis Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "scheduler_node",
+        "type": "Conditional",
+        "label": "Scheduled: Daily at 7:00 AM ET",
+        "nodeCategory": "conditional"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Morning Briefing Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "stock_analysis_agent"
+      },
+      {
+        "source": "scheduler_node",
+        "target": "stock_analysis_agent"
+      },
+      {
+        "source": "stock_analysis_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "node_id": "stock_analysis_agent",
+      "agent_id": "699db5ff6a096c5237b8b0e1",
+      "name": "Stock Analysis Agent",
+      "description": "Researches real-time stock market data for the user's watchlist, analyzes price changes, percentage moves, premarket/aftermarket activity, and composes a structured morning briefing email sent via Gmail.",
+      "agent_role": "Expert Stock Market Analyst and Morning Briefing Composer",
+      "agent_goal": "Deliver comprehensive, accurate, and actionable morning stock market analysis for the user's watchlist, formatted as both a structured email and dashboard-ready data.",
+      "provider_id": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tool_configs": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "action_names": ["GMAIL_SEND_EMAIL"],
+          "persist_auth": true
+        }
+      ],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    }
+  ],
+  "schedules": [
+    {
+      "schedule_id": "699db605399dfadeac3913fa",
+      "agent_id": "699db5ff6a096c5237b8b0e1",
+      "agent_name": "Stock Analysis Agent",
+      "cron_expression": "0 7 * * *",
+      "timezone": "America/New_York",
+      "message": "Run morning stock analysis for watchlist: AAPL, TSLA, NVDA. Send results to the configured email address.",
+      "is_active": false,
+      "human_readable": "Daily at 7:00 AM Eastern Time"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "agents": {
+    "stock_analysis_agent": {
+      "agent_id": "699db5ff6a096c5237b8b0e1",
+      "name": "Stock Analysis Agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "response_schema_file": "response_schemas/stock_analysis_agent_response.json"
+    }
+  },
+  "schedules": {
+    "daily_morning_briefing": {
+      "schedule_id": "699db605399dfadeac3913fa",
+      "agent_id": "699db5ff6a096c5237b8b0e1",
+      "cron_expression": "0 7 * * *",
+      "timezone": "America/New_York",
+      "is_active": false,
+      "message": "Run morning stock analysis for watchlist: AAPL, TSLA, NVDA. Send results to the configured email address."
+    }
+  },
+  "rag_ids": {}
+}
